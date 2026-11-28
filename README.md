@@ -169,8 +169,8 @@ npm run format     # Prettier
 
 | Role | Email | Password |
 |------|-------|----------|
-| Professor | `prof@university.edu` | `demo123` |
-| Administrator | `admin@university.edu` | `demo123` |
+| Professor | `prof.a@univ.test` | `demo-123` |
+| Administrator | `admin@univ.test` | `demo-123` |
 
 *(Displayed on the login page when `IS_DEMO = true`)*
 
