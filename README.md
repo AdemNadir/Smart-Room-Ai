@@ -37,6 +37,7 @@ Smart Room AI is a full-stack web application that streamlines classroom managem
 | **Animations** | GSAP + Lenis (smooth scroll) |
 | **Icons/Fonts** | Lucide React, Figtree + IBM Plex Sans Arabic |
 | **API Layer** | Swappable mock/real clients via Vite proxy (`/api/*`) |
+| **Ai model** | Ollama: qwen2.5:7b (localhost) |
 | **State/Data** | Custom `useApiResource` hook (loading, error, retry), React Context for Auth & i18n |
 | **Charts** | Recharts (statistics dashboard) |
 
