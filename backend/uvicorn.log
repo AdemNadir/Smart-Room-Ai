@@ -1,8 +1,3 @@
-INFO:     Started server process [13324]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10048] une seule utilisation de chaque adresse de socket (protocole/adresse réseau/port) est habituellement autorisée
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
-SMART ROOM AI starting on port 8000
-Database path: C:\claude\smart-room-ai\backend\data\smart_room.db
+INFO:     Will watch for changes in these directories: ['C:\\claude\\smart-room-ai\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [4880] using StatReload
