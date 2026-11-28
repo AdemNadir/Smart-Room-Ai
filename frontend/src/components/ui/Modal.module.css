@@ -1,0 +1,40 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: rgba(15, 22, 21, 0.45);
+}
+
+.dialog {
+  inline-size: min(36rem, 100%);
+  max-block-size: min(85dvh, 44rem);
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-block-end: var(--sp-4);
+}
+
+.title {
+  font-size: var(--fs-lg);
+}
+
+.body {
+  display: grid;
+  gap: var(--sp-3);
+  color: var(--c-ink-2);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-5);
+}

@@ -1,0 +1,462 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-8);
+}
+
+/* Quick Stats Overview */
+.overviewSection {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.overviewCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.overviewCard:hover {
+  border-color: var(--c-accent);
+  background: var(--glass-bg-strong);
+}
+
+.overviewIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+}
+
+.overviewContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.overviewLabel {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--c-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.overviewValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.overviewValue {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1;
+}
+
+.overviewTrend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--s-available-bg);
+  color: var(--s-available);
+}
+
+.overviewTrend.trendUp {
+  background: var(--s-available-bg);
+  color: var(--s-available);
+}
+
+.overviewTrend:not(.trendUp) {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+/* Navigation Cards Section */
+.navSection {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.navTitle {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+.navSubtitle {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+.navGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.navCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.navCard:hover {
+  border-color: var(--c-accent);
+  box-shadow: var(--glass-shadow);
+  transform: translateY(-2px);
+}
+
+.navCard:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.navCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.navCardIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+
+.navCardBadgeWrapper {
+  flex-shrink: 0;
+  margin-top: var(--sp-1);
+}
+
+.navCardTitle {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+.navCardDesc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  line-height: 1.5;
+}
+
+.navCardStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--glass-border);
+}
+
+.navStat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 80px;
+}
+
+.navStatValue {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1;
+}
+
+.navStatLabel {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.navStatTrend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--s-available);
+}
+
+.navStatTrend.trendUp {
+  color: var(--s-available);
+}
+
+.navStatTrend:not(.trendUp) {
+  color: var(--c-danger);
+}
+
+.navCardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--glass-border);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-accent);
+}
+
+/* Activity / Alerts Section */
+.activitySection {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.activityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.activityTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+.activityIcon {
+  color: var(--c-warning);
+  flex-shrink: 0;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.activityItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.activityItem:hover {
+  border-color: var(--c-accent);
+  background: var(--glass-bg-strong);
+}
+
+.activityItem.warning {
+  border-inline-start: 3px solid var(--c-warning);
+}
+
+.activityItem.info {
+  border-inline-start: 3px solid var(--c-accent);
+}
+
+.activityItem.danger {
+  border-inline-start: 3px solid var(--c-danger);
+}
+
+.activityItem.success {
+  border-inline-start: 3px solid var(--s-available);
+}
+
+.activityDot {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-ink-muted);
+}
+
+.activityItem.warning .activityDot {
+  background: var(--c-warning);
+}
+
+.activityItem.info .activityDot {
+  background: var(--c-info);
+}
+
+.activityItem.danger .activityDot {
+  background: var(--c-danger);
+}
+
+.activityItem.success .activityDot {
+  background: var(--s-available);
+}
+
+.activityContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.activityItemTitle {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.activityItemDesc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  line-height: 1.4;
+}
+
+.activityTime {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .overviewGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .navGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navCard {
+    padding: var(--sp-4);
+  }
+
+  .navCardStats {
+    gap: var(--sp-3);
+  }
+
+  .navStat {
+    min-width: 70px;
+  }
+
+  .overviewCard {
+    padding: var(--sp-3);
+  }
+
+  .overviewIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .overviewValue {
+    font-size: var(--fs-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .navGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .activityHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .overviewCard,
+  .navCard,
+  .activityItem,
+  .overviewIcon,
+  .activityDot {
+    animation: none;
+    transition: none;
+  }
+
+  .navCard:hover {
+    transform: none;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .navCardHeader {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .navCardStats {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .navStatTrend {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .activityItem {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .activityTitle {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .activityHeader {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .overviewValueRow {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .navCardAction {
+  flex-direction: row-reverse;
+}

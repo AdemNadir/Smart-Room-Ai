@@ -89,7 +89,7 @@ class Database:
 
                 CREATE TABLE IF NOT EXISTS booking_history (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    booking_id TEXT,
+                    booking_id TEXT NOT NULL,
                     actor TEXT NOT NULL,
                     action TEXT NOT NULL,
                     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -103,8 +103,6 @@ class Database:
 
     def _initialize(self):
         self._create_tables_once()
-
-    # Room methods
 
     def upsert_room(self, room_id: str, room_name: str, capacity: int,
                     room_type: str, building: str, equipment: List[str],
@@ -192,8 +190,7 @@ class Database:
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(session_id) DO UPDATE SET
                     day=excluded.day, start_time=excluded.start_time, end_time=excluded.end_time,
-                    room_id=excluded.room_id, course=excluded.course, group_code=excluded.group_code,
-                    student_count=excluded.student_count, session_type=excluded.session_type
+                    room_id=excluded.room_id, course=excluded.course, group_code=excluded.group_code, student_count=excluded.student_count, session_type=excluded.session_type
             """, (session_id, day.isoformat() if hasattr(day, 'isoformat') else str(day),
                   start_time.isoformat()[:5] if hasattr(start_time, 'isoformat') else str(start_time),
                   end_time.isoformat()[:5] if hasattr(end_time, 'isoformat') else str(end_time),
@@ -234,8 +231,7 @@ class Database:
             conn.execute("""
                 INSERT INTO bookings (booking_id, room_id, professor_id, session_date, start_time, end_time, course, group_code, student_count, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (booking_id, room_id, professor_id,
-                  session_date.isoformat() if hasattr(session_date, 'isoformat') else str(session_date),
+            """, (booking_id, room_id, professor_id, session_date.isoformat() if hasattr(session_date, 'isoformat') else str(session_date),
                   start_time.isoformat()[:5] if hasattr(start_time, 'isoformat') else str(start_time),
                   end_time.isoformat()[:5] if hasattr(end_time, 'isoformat') else str(end_time),
                   course, group_code, student_count, status))
@@ -454,6 +450,24 @@ class Database:
             for row in cursor
         ]
 
+    def get_all_official_sessions(self) -> List[Dict[str, Any]]:
+        """List all official sessions from the university timetable."""
+        conn = self._connect()
+        try:
+            cursor = conn.execute(
+                "SELECT session_id, day, start_time, end_time, room_id, course, group_code, student_count, session_type FROM official_sessions ORDER BY day, start_time"
+            )
+            return [
+                {
+                    "session_id": row[0], "day": row[1], "start_time": str(row[2]),
+                    "end_time": str(row[3]), "room_id": row[4], "course": row[5],
+                    "group_code": row[6], "student_count": row[7], "session_type": row[8]
+                }
+                for row in cursor
+            ]
+        finally:
+            conn.close()
+
     def get_admin_metrics(self, start_date: date, end_date: date) -> Dict[str, Any]:
         """Compute verified admin dashboard metrics."""
         rooms = self.get_all_rooms()
@@ -541,3 +555,7 @@ class Database:
             return row[0]
         finally:
             conn.close()
+
+
+def init_db():
+    Database()._initialize()

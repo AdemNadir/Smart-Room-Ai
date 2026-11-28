@@ -1,17 +1,30 @@
 import { useState, useMemo, useRef } from "react";
 import {
   Users, Building2, Calendar, TrendingUp, TrendingDown, Activity,
-  Target, Zap, Brain, Sparkles, ArrowUpRight, Minus, Clock, CheckCircle, AlertTriangle, XCircle, RefreshCw,
+  Target, Zap, Brain, Sparkles, ArrowUpRight,
+  Minus, Clock, CheckCircle, AlertTriangle, XCircle, RefreshCw,
   BarChart3, LineChart, Database, GraduationCap
 } from "lucide-react";
 import { Surface } from "@/components/ui/Surface";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { PageHeader } from "@/components/PageHeader";
 import { useI18n } from "@/lib/i18n";
 import { cx } from "@/lib/cx";
 import styles from "./AdminStatisticsPage.module.css";
+
+// Local page header (replaces the missing @/components/ui/PageHeader)
+function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: React.ReactNode }) {
+  return (
+    <header className={styles.pageHeader}>
+      <div>
+        <h1 className={styles.pageTitle}>{title}</h1>
+        {subtitle && <p className={styles.pageSubtitle}>{subtitle}</p>}
+      </div>
+      {actions}
+    </header>
+  );
+}
 
 // Types
 interface KPICard {
@@ -25,10 +38,9 @@ interface KPICard {
   color: "primary" | "success" | "warning" | "error" | "info";
 }
 
-
 interface RoomUtilization {
-  roomId: string;
-  roomName: string;
+  id: string;
+  name: string;
   building: string;
   capacity: number;
   totalHours: number;
@@ -80,16 +92,16 @@ function generateTimeSeriesData(days: number): TimeSeriesData[] {
 
 function generateRoomUtilization(): RoomUtilization[] {
   const rooms = [
-    { roomId: "r1", roomName: "Room 101", building: "Building A", capacity: 30 },
-    { roomId: "r2", roomName: "Room 102", building: "Building A", capacity: 45 },
-    { roomId: "r3", roomName: "Room 201", building: "Building B", capacity: 60 },
-    { roomId: "r4", roomName: "Room 202", building: "Building B", capacity: 35 },
-    { roomId: "r5", roomName: "Lab 1", building: "Building C", capacity: 25 },
-    { roomId: "r6", roomName: "Lab 2", building: "Building C", capacity: 25 },
-    { roomId: "r7", roomName: "Auditorium", building: "Building D", capacity: 150 },
-    { roomId: "r8", roomName: "Seminar Room 1", building: "Building A", capacity: 20 },
-    { roomId: "r9", roomName: "Seminar Room 2", building: "Building B", capacity: 20 },
-    { roomId: "r10", roomName: "Conference Room", building: "Building D", capacity: 40 },
+    { id: "r1", name: "Room 101", building: "Building A", capacity: 30 },
+    { id: "r2", name: "Room 102", building: "Building A", capacity: 45 },
+    { id: "r3", name: "Room 201", building: "Building B", capacity: 60 },
+    { id: "r4", name: "Room 202", building: "Building B", capacity: 35 },
+    { id: "r5", name: "Lab 1", building: "Building C", capacity: 25 },
+    { id: "r6", name: "Lab 2", building: "Building C", capacity: 25 },
+    { id: "r7", name: "Auditorium", building: "Building D", capacity: 150 },
+    { id: "r8", name: "Seminar Room 1", building: "Building A", capacity: 20 },
+    { id: "r9", name: "Seminar Room 2", building: "Building B", capacity: 20 },
+    { id: "r10", name: "Conference Room", building: "Building D", capacity: 40 },
   ];
 
   return rooms.map(room => {
@@ -205,40 +217,40 @@ export function AdminStatisticsPage() {
   const kpis: KPICard[] = [
     {
       id: "kpi-1",
-      label: t.stats.totalBookings,
+      label: t.statistics.totalBookings,
       value: totalBookings.toLocaleString(locale),
       change: bookingChange,
-      changeLabel: t.stats.vsPrevPeriod,
+      changeLabel: t.statistics.vsPrevPeriod,
       icon: Calendar,
       trend: bookingChange >= 0 ? "up" : "down",
       color: "primary",
     },
     {
       id: "kpi-2",
-      label: t.stats.totalHours,
+      label: t.statistics.totalHours,
       value: totalHours.toLocaleString(locale),
       change: hoursChange,
-      changeLabel: t.stats.vsPrevPeriod,
+      changeLabel: t.statistics.vsPrevPeriod,
       icon: Clock,
       trend: hoursChange >= 0 ? "up" : "down",
       color: "success",
     },
     {
       id: "kpi-3",
-      label: t.stats.avgUtilization,
+      label: t.statistics.avgUtilization,
       value: `${avgUtilization}%`,
       change: utilizationChange,
-      changeLabel: t.stats.vsPrevPeriod,
+      changeLabel: t.statistics.vsPrevPeriod,
       icon: TrendingUp,
       trend: utilizationChange >= 0 ? "up" : "down",
       color: "warning",
     },
     {
       id: "kpi-4",
-      label: t.stats.activeRooms,
+      label: t.statistics.activeRooms,
       value: `${activeRooms} / ${roomUtilization.length}`,
       change: roomsChange,
-      changeLabel: t.stats.vsPrevPeriod,
+      changeLabel: t.statistics.vsPrevPeriod,
       icon: Building2,
       trend: roomsChange >= 0 ? "up" : "down",
       color: "info",
@@ -247,7 +259,7 @@ export function AdminStatisticsPage() {
 
   // Chart data preparation
   const chartData = useMemo(() => {
-    const metricMap: Record<typeof selectedMetric, keyof TimeSeriesData> = {
+    const metricMap: Record<typeof selectedMetric, "bookings" | "hours" | "uniqueRooms" | "uniqueProfessors"> = {
       bookings: "bookings",
       hours: "hours",
       rooms: "uniqueRooms",
@@ -256,7 +268,7 @@ export function AdminStatisticsPage() {
 
     return timeSeriesData.map(d => ({
       label: new Date(d.date + "T00:00:00").toLocaleDateString(locale, { month: "short", day: "numeric" }),
-      value: Number(d[metricMap[selectedMetric]]),
+      value: d[metricMap[selectedMetric]],
       date: d.date,
     }));
   }, [timeSeriesData, selectedMetric, locale]);
@@ -286,7 +298,7 @@ export function AdminStatisticsPage() {
     const barWidth = Math.max(8, stepX * 0.6);
 
     return (
-      <div className={styles.chartContainer} ref={chartRef} role="img" aria-label={`${t.stats.chartLabel} ${selectedMetric}`}>
+      <div className={styles.chartContainer} ref={chartRef} role="img" aria-label={`${t.statistics.chartLabel} ${selectedMetric}`}>
         <svg width="100%" height={chartHeight} viewBox={`0 0 ${width} ${chartHeight}`} className={styles.chartSvg}>
           {/* Grid lines */}
           <defs>
@@ -368,22 +380,18 @@ export function AdminStatisticsPage() {
           )}
 
           {/* Data points */}
-          {chartType !== "bar" && chartData.map((d, i) => {
-            const value = d.value;
-            if (typeof value !== "number") return null;
-            return (
-              <circle
-                key={i}
-                cx={getX(i)}
-                cy={getY(value)}
-                r={4}
-                fill="var(--c-accent)"
-                stroke="var(--c-surface)"
-                strokeWidth="2"
-                className={styles.chartPoint}
-              />
-            );
-          })}
+          {chartType !== "bar" && chartData.map((d, i) => (
+            <circle
+              key={i}
+              cx={getX(i)}
+              cy={getY(d.value)}
+              r={4}
+              fill="var(--c-accent)"
+              stroke="var(--surface)"
+              strokeWidth="2"
+              className={styles.chartPoint}
+            />
+          ))}
 
           {/* Y-axis labels */}
           {[0, 0.25, 0.5, 0.75, 1].map(ratio => (
@@ -393,7 +401,7 @@ export function AdminStatisticsPage() {
               y={padding.top + innerHeight * ratio + 4}
               textAnchor="end"
               fontSize="11"
-              fill="var(--c-ink-3)"
+              fill="var(--c-ink-muted)"
               className={styles.axisLabel}
             >
               {Math.round(maxValue * (1 - ratio)).toLocaleString(locale)}
@@ -409,7 +417,7 @@ export function AdminStatisticsPage() {
                 y={padding.top + innerHeight + 20}
                 textAnchor="middle"
                 fontSize="11"
-                fill="var(--c-ink-3)"
+                fill="var(--c-ink-muted)"
                 className={styles.axisLabel}
               >
                 {d.label}
@@ -424,8 +432,8 @@ export function AdminStatisticsPage() {
   return (
     <div className={styles.page}>
       <PageHeader
-        title={t.stats.title}
-        lead={t.stats.subtitle}
+        title={t.statistics.title}
+        subtitle={t.statistics.subtitle}
         actions={
           <div className={styles.headerActions}>
             <Field
@@ -433,7 +441,7 @@ export function AdminStatisticsPage() {
               value={timeRange}
               onChange={e => setTimeRange(e.target.value as typeof timeRange)}
               className={styles.timeRangeSelect}
-              aria-label={t.stats.timeRange}
+              aria-label={t.statistics.timeRange}
             >
               {TIME_RANGE_OPTIONS.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -450,18 +458,17 @@ export function AdminStatisticsPage() {
       />
 
       {/* KPI Cards */}
-      <div className={styles.kpiGrid} role="region" aria-label={t.stats.kpiSection}>
+      <div className={styles.kpiGrid} role="region" aria-label={t.statistics.kpiSection}>
         {kpis.map(kpi => {
           const Icon = kpi.icon;
-          const TrendIcon: React.ComponentType<{ size?: number }> =
-            kpi.trend === "up" ? TrendingUp : kpi.trend === "down" ? TrendingDown : Minus;
+          const TrendIcon = kpi.trend === "up" ? TrendingUp : kpi.trend === "down" ? TrendingDown : Minus;
           return (
             <Surface key={kpi.id} className={styles.kpiCard} tone="default">
               <div className={styles.kpiHeader}>
                 <div className={cx(styles.kpiIcon, styles[`kpiIcon-${kpi.color}`])}>
                   <Icon size={24} aria-hidden />
                 </div>
-                <div className={cx(styles.kpiTrend, kpi.trend)}>
+                <div className={cx(styles.kpiTrend, styles[kpi.trend])}>
                   <TrendIcon size={14} aria-hidden />
                   <span>{Math.abs(kpi.change).toFixed(1)}%</span>
                 </div>
@@ -482,15 +489,15 @@ export function AdminStatisticsPage() {
         <Surface className={styles.chartCard} tone="default">
           <div className={styles.chartCardHeader}>
             <h3 className={styles.chartCardTitle}>
-              {t.stats.bookingTrends}
+              {t.statistics.bookingTrends}
             </h3>
             <div className={styles.chartControls}>
-              <div className={styles.metricSelector} role="radiogroup" aria-label={t.stats.selectMetric}>
+              <div className={styles.metricSelector} role="radiogroup" aria-label={t.statistics.selectMetric}>
                 {([
-                  { key: "bookings", label: t.stats.metricBookings, icon: Calendar },
-                  { key: "hours", label: t.stats.metricHours, icon: Clock },
-                  { key: "rooms", label: t.stats.metricRooms, icon: Building2 },
-                  { key: "professors", label: t.stats.metricProfessors, icon: Users },
+                  { key: "bookings", label: t.statistics.metricBookings, icon: Calendar },
+                  { key: "hours", label: t.statistics.metricHours, icon: Clock },
+                  { key: "rooms", label: t.statistics.metricRooms, icon: Building2 },
+                  { key: "professors", label: t.statistics.metricProfessors, icon: Users },
                 ] as const).map(({ key, label, icon: MetricIcon }) => (
                   <button
                     key={key}
@@ -505,7 +512,7 @@ export function AdminStatisticsPage() {
                   </button>
                 ))}
               </div>
-              <div className={styles.chartTypeSelector} role="radiogroup" aria-label={t.stats.chartType}>
+              <div className={styles.chartTypeSelector} role="radiogroup" aria-label={t.statistics.chartType}>
                 {(["line", "area", "bar"] as const).map(type => (
                   <button
                     key={type}
@@ -514,13 +521,7 @@ export function AdminStatisticsPage() {
                     aria-checked={chartType === type}
                     className={cx(styles.chartTypeBtn, chartType === type && styles.chartTypeBtnActive)}
                     onClick={() => setChartType(type)}
-                    aria-label={
-                      type === "line"
-                        ? t.stats.chartTypeLine
-                        : type === "area"
-                          ? t.stats.chartTypeArea
-                          : t.stats.chartTypeBar
-                    }
+                    aria-label={t.statistics[`chartType${type.charAt(0).toUpperCase() + type.slice(1)}` as "chartTypeLine" | "chartTypeArea" | "chartTypeBar"]}
                   >
                     {type === "line" && <LineChart size={16} aria-hidden />}
                     {type === "area" && <Activity size={16} aria-hidden />}
@@ -539,21 +540,21 @@ export function AdminStatisticsPage() {
         <Surface className={styles.utilCard} tone="default">
           <div className={styles.utilHeader}>
             <h3 className={styles.utilTitle}>
-              <Target size={20} aria-hidden /> {t.stats.roomUtilization}
+              <Target size={20} aria-hidden /> {t.statistics.roomUtilization}
             </h3>
             <div className={styles.utilLegend}>
-              <span className={cx(styles.legendItem, styles.legendHigh)}>{t.stats.high}</span>
-              <span className={cx(styles.legendItem, styles.legendMed)}>{t.stats.medium}</span>
-              <span className={cx(styles.legendItem, styles.legendLow)}>{t.stats.low}</span>
+              <span className={cx(styles.legendItem, styles.legendHigh)}>{t.statistics.high}</span>
+              <span className={cx(styles.legendItem, styles.legendMed)}>{t.statistics.medium}</span>
+              <span className={cx(styles.legendItem, styles.legendLow)}>{t.statistics.low}</span>
             </div>
           </div>
           <div className={styles.utilList}>
             {roomUtilization.map((room, index) => (
-              <div key={room.roomId} className={styles.utilRow}>
+              <div key={room.id} className={styles.utilRow}>
                 <div className={styles.utilRank}>#{index + 1}</div>
                 <div className={styles.utilInfo}>
-                  <div className={styles.utilName}>{room.roomName}</div>
-                  <div className={styles.utilBuilding}>{room.building} • {room.capacity} {t.stats.capacity}</div>
+                  <div className={styles.utilName}>{room.name}</div>
+                  <div className={styles.utilBuilding}>{room.building} • {room.capacity} {t.statistics.capacity}</div>
                 </div>
                 <div className={styles.utilBarContainer}>
                   <div
@@ -566,12 +567,12 @@ export function AdminStatisticsPage() {
                     aria-valuenow={room.utilization}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-label={`${room.roomName}: ${room.utilization}% ${t.stats.utilization}`}
+                    aria-label={`${room.name}: ${room.utilization}% ${t.statistics.utilization}`}
                   />
                 </div>
                 <div className={styles.utilStats}>
                   <span className={styles.utilPct}>{room.utilization}%</span>
-                  <span className={styles.utilBookings}>{room.bookingsCount} {t.stats.bookings}</span>
+                  <span className={styles.utilBookings}>{room.bookingsCount} {t.statistics.metricBookings}</span>
                 </div>
               </div>
             ))}
@@ -588,12 +589,12 @@ export function AdminStatisticsPage() {
               <Sparkles size={16} aria-hidden className={styles.sparkle} />
             </div>
             <div>
-              <h3 className={styles.aiTitle}>{t.stats.aiInsights}</h3>
-              <p className={styles.aiSubtitle}>{t.stats.aiSubtitle}</p>
+              <h3 className={styles.aiTitle}>{t.statistics.aiInsights.title}</h3>
+              <p className={styles.aiSubtitle}>{t.statistics.aiSubtitle}</p>
             </div>
           </div>
           <Button variant="ghost" size="sm" onClick={() => {}}>
-            <RefreshCw size={16} aria-hidden /> {t.stats.refreshInsights}
+            <RefreshCw size={16} aria-hidden /> {t.statistics.refreshInsights}
           </Button>
         </div>
         <div className={styles.aiInsights}>
@@ -610,7 +611,12 @@ export function AdminStatisticsPage() {
               prediction: "primary",
               recommendation: "success",
             };
-                        const TypeIcon = typeIcons[insight.type];
+            const impactColors = {
+              high: "error",
+              medium: "warning",
+              low: "success",
+            };
+            const TypeIcon = typeIcons[insight.type];
 
             return (
               <Surface key={insight.id} className={styles.insightCard} tone="glass">
@@ -621,8 +627,11 @@ export function AdminStatisticsPage() {
                   <div className={styles.insightMeta}>
                     <h4 className={styles.insightTitle}>{insight.title}</h4>
                     <div className={styles.insightBadges}>
-                      <StatusPill status="available" tone="accent" size="sm" label={t.stats[`impact${insight.impact.charAt(0).toUpperCase() + insight.impact.slice(1)}` as keyof typeof t.stats] as string} />
-                      <span className={styles.confidence}>{Math.round(insight.confidence * 100)}% {t.stats.confidence}</span>
+                      <StatusPill
+                        status={impactColors[insight.impact] as "available" | "occupied" | "booked" | "pending" | "inactive"}
+                        label={t.statistics[`impact${insight.impact.charAt(0).toUpperCase() + insight.impact.slice(1)}` as "impactHigh" | "impactMedium" | "impactLow"]}
+                      />
+                      <span className={styles.confidence}>{Math.round(insight.confidence * 100)}% {t.statistics.confidence}</span>
                     </div>
                   </div>
                 </div>
@@ -639,14 +648,14 @@ export function AdminStatisticsPage() {
       </Surface>
 
       {/* Summary Stats Row */}
-      <div className={styles.summaryGrid} role="region" aria-label={t.stats.summarySection}>
+      <div className={styles.summaryGrid} role="region" aria-label={t.statistics.summarySection}>
         {[
-          { label: t.stats.totalRooms, value: roomUtilization.length, icon: Building2, color: "primary" },
-          { label: t.stats.totalProfessors, value: 24, icon: GraduationCap, color: "success" },
-          { label: t.stats.avgBookingDuration, value: "1.8h", icon: Clock, color: "warning" },
-          { label: t.stats.peakUtilization, value: "94%", icon: TrendingUp, color: "error" },
-          { label: t.stats.weeklyBookings, value: Math.round(totalBookings / (days / 7)).toLocaleString(locale), icon: Calendar, color: "info" },
-          { label: t.stats.cancelRate, value: "3.2%", icon: XCircle, color: "error" },
+          { label: t.statistics.totalRooms, value: roomUtilization.length, icon: Building2, color: "primary" },
+          { label: t.statistics.totalProfessors, value: 24, icon: GraduationCap, color: "success" },
+          { label: t.statistics.avgBookingDuration, value: "1.8h", icon: Clock, color: "warning" },
+          { label: t.statistics.peakUtilization, value: "94%", icon: TrendingUp, color: "error" },
+          { label: t.statistics.weeklyBookings, value: Math.round(totalBookings / (days / 7)).toLocaleString(locale), icon: Calendar, color: "info" },
+          { label: t.statistics.cancelRate, value: "3.2%", icon: XCircle, color: "error" },
         ].map((stat, i) => (
           <Surface key={i} className={cx(styles.summaryCard, styles[`summaryCard-${stat.color}`])} tone="default">
             <div className={styles.summaryIconWrapper}>

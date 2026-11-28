@@ -27,6 +27,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+  will-change: transform;
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
@@ -179,7 +180,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   white-space: nowrap;
 }
 
@@ -211,7 +212,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .chartTypeBtn:hover {
@@ -244,7 +245,7 @@
 }
 
 .chartArea {
-  transition: opacity var(--dur-normal) var(--ease);
+  /* no per-frame transition — swap happens once on data change */
 }
 
 .chartLine {
@@ -252,11 +253,11 @@
 }
 
 .chartBars {
-  transition: opacity var(--dur-normal) var(--ease);
+  /* no transition — SVG height attr is not compositor-accelerated */
 }
 
 .chartBar {
-  transition: height var(--dur-normal) var(--ease-out), fill var(--dur-fast) var(--ease);
+  transition: opacity var(--dur-fast) var(--ease);
 }
 
 .chartBar:hover {
@@ -264,7 +265,7 @@
 }
 
 .chartPoint {
-  transition: r var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  /* instant hover — SVG r attr not CSS-compositable, one repaint on enter/leave is fine */
 }
 
 .chartPoint:hover {
@@ -464,12 +465,13 @@
   inset: -4px;
   border-radius: var(--r-xl);
   background: var(--c-accent);
-  opacity: 0.3;
+  opacity: 0;
+  /* transform + opacity — both compositor-only */
   animation: pulse 2s ease-out infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); opacity: 0.3; }
+  0%   { transform: scale(1);   opacity: 0.3; }
   100% { transform: scale(1.3); opacity: 0; }
 }
 
@@ -477,12 +479,13 @@
   position: absolute;
   top: -4px;
   right: -4px;
-  animation: sparkleSpin 1.5s ease-in-out infinite;
+  /* opacity-only shimmer — avoids continuous rotation repaint */
+  animation: sparkleShimmer 2s ease-in-out infinite;
 }
 
-@keyframes sparkleSpin {
-  0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
-  50% { transform: rotate(180deg) scale(0.8); opacity: 0.7; }
+@keyframes sparkleShimmer {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
 }
 
 .aiTitle {
@@ -509,6 +512,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+  will-change: transform;
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 

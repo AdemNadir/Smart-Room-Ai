@@ -11,7 +11,7 @@ import { SearchPage } from "@/pages/SearchPage";
 
 // Lazy-loaded pages for admin section
 const StatisticsPage = lazy(() => import("@/pages/AdminStatisticsPage").then((m) => ({ default: m.AdminStatisticsPage })));
-const AIReportsPage = lazy(() => import("@/pages/AdminAIReportsPage").then((m) => ({ default: m.AdminAIReportsPage })));
+const AIReportsPage = lazy(() => import("@/pages/AdminAIReportsPage").then((m) => ({ default: m.default })));
 const UsersPage = lazy(() => import("@/pages/AdminUsersPage").then((m) => ({ default: m.AdminUsersPage })));
 // Professor scheduling page
 const SchedulingPage = lazy(() => import("@/pages/SchedulingPage").then((m) => ({ default: m.SchedulingPage })));

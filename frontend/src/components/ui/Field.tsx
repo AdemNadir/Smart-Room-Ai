@@ -1,36 +1,87 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import type React from "react";
 import { cx } from "@/lib/cx";
 import styles from "./Field.module.css";
 
-type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & {
+type Shared = {
   label?: string;
   hint?: string;
-  /** When set, the field is marked invalid and the message is announced to screen readers. */
   error?: string;
-  /** Optional control shown inside the end of the input (e.g. a show-password button). */
   trailing?: ReactNode;
+  className?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
 };
 
-/** A labelled text input. Label, hint and error are wired up for assistive technology. */
-export function Field({ label, hint, error, trailing, className, ...rest }: FieldProps) {
+type InputFieldProps = Shared &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "onChange"> & {
+    type?: Exclude<InputHTMLAttributes<HTMLInputElement>["type"], "select">;
+  };
+
+type SelectFieldProps = Shared &
+  Omit<SelectHTMLAttributes<HTMLSelectElement>, "id" | "onChange"> & {
+    type: "select";
+    children?: ReactNode;
+  };
+
+type TextareaFieldProps = Shared &
+  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id" | "onChange"> & {
+    type: "textarea";
+  };
+
+export type FieldProps = InputFieldProps | SelectFieldProps | TextareaFieldProps;
+
+/** A labelled control. Label, hint and error are wired up for assistive technology. */
+export function Field(props: FieldProps) {
+  const { label, hint, error, trailing, className, type, ...rest } = props;
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
   const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+  const controlClass = cx(styles.control, trailing ? styles.hasTrailing : false, className);
+  const hiddenLabel = typeof (rest as { "aria-label"?: string })["aria-label"] === "string"
+    ? (rest as { "aria-label"?: string })["aria-label"]
+    : "Input";
 
   return (
     <div className={styles.field}>
-      <label className={styles.label} htmlFor={id}>
-        {label}
-      </label>
+      {label ? (
+        <label className={styles.label} htmlFor={id}>
+          {label}
+        </label>
+      ) : (
+        <label className="sr-only" htmlFor={id}>
+          {hiddenLabel}
+        </label>
+      )}
       <div className={styles.wrap}>
-        <input
-          id={id}
-          className={cx(styles.control, trailing ? styles.hasTrailing : false, className)}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          {...rest}
-        />
+        {type === "select" ? (
+          <select
+            id={id}
+            className={controlClass}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
+            {...(rest as Omit<SelectHTMLAttributes<HTMLSelectElement>, "id">)}
+          >
+            {(props as SelectFieldProps).children}
+          </select>
+        ) : type === "textarea" ? (
+          <textarea
+            id={id}
+            className={controlClass}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
+            {...(rest as Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id">)}
+          />
+        ) : (
+          <input
+            id={id}
+            type={type}
+            className={controlClass}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
+            {...(rest as Omit<InputHTMLAttributes<HTMLInputElement>, "id">)}
+          />
+        )}
         {trailing ? <div className={styles.trailing}>{trailing}</div> : null}
       </div>
       {hint && !error && (

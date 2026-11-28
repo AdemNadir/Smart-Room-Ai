@@ -23,9 +23,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="SMART ROOM AI",
     lifespan=lifespan,
-    docs_url="/docs" if config.DEBUG else None,
-    redoc_url="/redoc" if config.DEBUG else None,
-    openapi_url="/openapi.json" if config.DEBUG else None,
+    docs_url="/docs" if getattr(config, "DEBUG", False) else None,
+    redoc_url="/redoc" if getattr(config, "DEBUG", False) else None,
+    openapi_url="/openapi.json" if getattr(config, "DEBUG", False) else None,
 )
 
 # pydantic error type -> reason code of contract 6.1. Anything else is invalid_format.
@@ -98,4 +98,4 @@ def health() -> dict:
 
 if __name__ == "__main__":
     # Reads SMARTROOM_HOST / SMARTROOM_PORT; one worker because SQLite has one writer.
-    uvicorn.run(app, host=config.HOST, port=config.PORT, workers=1)
+    uvicorn.run(app, host=getattr(config, "HOST", "127.0.0.1"), port=getattr(config, "PORT", 8000), workers=1)

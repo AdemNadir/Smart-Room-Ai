@@ -15,13 +15,14 @@
   transition:
     background-color var(--dur-fast) var(--ease),
     transform var(--dur-fast) var(--ease),
-    box-shadow var(--dur) var(--ease);
+    box-shadow var(--dur-fast) var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
 .button:active:not(:disabled) { transform: scale(0.98); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 
+.sm { min-block-size: 2.25rem; padding-inline: var(--sp-3); font-size: var(--fs-xs); }
 .lg { min-block-size: 3.25rem; padding-inline: var(--sp-6); font-size: var(--fs-md); }
 .block { inline-size: 100%; }
 
@@ -61,37 +62,3 @@
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-/* Ghost: transparent text button with subtle accent border. */
-.ghost {
-  background: transparent;
-  color: var(--c-accent);
-  border-color: var(--c-accent);
-  padding-inline: var(--sp-3);
-  font-weight: 500;
-}
-.ghost:hover:not(:disabled) { background: var(--c-accent-soft); }
-
-/* Outline: transparent fill with solid accent border. */
-.outline {
-  background: transparent;
-  color: var(--c-accent);
-  border: 1px solid var(--c-accent);
-  padding-inline: var(--sp-3);
-  font-weight: 500;
-}
-.outline:hover:not(:disabled) { background: var(--c-accent-soft); }
-
-/* Size: sm */
-.sm {
-  min-block-size: 2rem;
-  padding-inline: var(--sp-4);
-  font-size: var(--fs-xs);
-}
-
-/* Size: xs */
-.xs {
-  min-block-size: 1.75rem;
-  padding-inline: var(--sp-3);
-  font-size: var(--fs-xs);
-}

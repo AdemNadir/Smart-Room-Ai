@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from datetime import date
 from typing import Optional
+from pydantic import BaseModel
 
 from app.database import Database
 from app.services.insight_generator import InsightGenerator
@@ -10,6 +11,10 @@ router = APIRouter(prefix="/api/admin", tags=["admin"])
 db = Database()
 llm = OllamaProvider()
 insight_gen = InsightGenerator(ollama_provider=llm)
+
+
+class AIChatRequest(BaseModel):
+    text: str
 
 
 @router.get("/metrics")
@@ -79,3 +84,48 @@ def generate_insights(start_date: Optional[str] = None, end_date: Optional[str] 
     metrics = db.get_admin_metrics(start, end)
     insights = insight_gen.generate_insights(metrics)
     return insights
+
+
+@router.post("/ai-chat")
+def ai_chat(req: AIChatRequest):
+    """AI chat endpoint grounded in real admin metrics."""
+    try:
+        # Get current metrics
+        metrics = db.get_admin_metrics(date(2026, 1, 1), date(2026, 12, 31))
+
+        # Build grounded facts
+        facts = insight_gen._build_grounded_facts(metrics)
+
+        # Generate response using LLM
+        if llm and llm.is_healthy():
+            prompt = f"""You are an administrative analyst for a university room management system.
+Answer the user's question using ONLY the verified facts below. Do not invent any numbers.
+If the question cannot be answered from the facts, say so honestly.
+
+Verified facts:
+{chr(10).join(facts)}
+
+User question: {req.text}
+
+Answer:"""
+            response = llm.generate(prompt, temperature=0.3, max_tokens=512)
+            if response and not response.startswith("[Error"):
+                return {
+                    "response": response,
+                    "grounded": True,
+                    "facts_used": facts,
+                    "method": "llm_grounded"
+                }
+
+        # Fallback to template
+        template_response = insight_gen._generate_template_insight(metrics)
+        return {
+            "response": template_response,
+            "grounded": True,
+            "facts_used": facts,
+            "method": "template_fallback"
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))

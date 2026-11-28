@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import styles from "./StatusPill.module.css";
 
@@ -17,25 +18,15 @@ type StatusPillProps = {
   /** Override the text (for translation or a shorter form). */
   label?: string;
   className?: string;
-  /** Compact variant for dense rows and inline metadata. */
   size?: "sm" | "md";
-  /** Neutral tint used outside the room-state vocabulary (e.g. impact levels). */
-  tone?: "default" | "glass" | "solid" | "accent";
+  children?: ReactNode;
 };
 
-export function StatusPill({ status, label, className, size = "md", tone }: StatusPillProps) {
+export function StatusPill({ status, label, className, size = "md", children }: StatusPillProps) {
   return (
-    <span
-      className={cx(
-        styles.pill,
-        styles[status],
-        size === "sm" && styles.sm,
-        tone && styles[tone],
-        className,
-      )}
-    >
+    <span className={cx(styles.pill, styles[status], size === "sm" && styles.sm, className)}>
       <span className={styles.mark} aria-hidden="true" />
-      {label ?? DEFAULT_LABELS[status]}
+      {children ?? label ?? DEFAULT_LABELS[status]}
     </span>
   );
 }

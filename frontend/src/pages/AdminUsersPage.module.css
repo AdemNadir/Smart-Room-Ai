@@ -47,7 +47,7 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--r-md);
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   min-width: 160px;
 }
 
@@ -154,115 +154,58 @@
   padding: var(--sp-1);
 }
 
-/* Dropdown with cylinder-style items and iOS smooth animation */
 .dropdown {
   position: absolute;
-  top: calc(100% + var(--sp-2));
+  top: calc(100% + var(--sp-1));
   right: 0;
-  min-width: 190px;
+  min-width: 180px;
   padding: var(--sp-2);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
   background: var(--surface-bg);
   border: 1px solid var(--glass-border);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
   box-shadow: var(--glass-shadow);
   z-index: 10;
-  backdrop-filter: blur(12px) saturate(180%);
-  transform-origin: top right;
-  animation: dropdownIn var(--dur-normal) cubic-bezier(0.32, 0.72, 0, 1);
+  animation: dropdownIn var(--dur-fast) var(--ease-out);
 }
 
 @keyframes dropdownIn {
   from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.86);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-/* Each option is its own cylinder/pill */
 .dropdownItem {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
   width: 100%;
-  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
   font-size: var(--fs-sm);
   font-family: inherit;
-  font-weight: 500;
   color: var(--c-ink);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--r-pill);
+  background: transparent;
+  border: none;
+  border-radius: var(--r-md);
   cursor: pointer;
   text-align: left;
-  white-space: nowrap;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
-  animation: itemIn var(--dur-normal) cubic-bezier(0.32, 0.72, 0, 1) backwards;
-}
-
-.dropdownItem:nth-child(1) { animation-delay: 0ms; }
-.dropdownItem:nth-child(2) { animation-delay: 40ms; }
-.dropdownItem:nth-child(3) { animation-delay: 80ms; }
-
-@keyframes itemIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Circular icon badge inside each cylinder */
-.dropdownItem svg {
-  flex: none;
-  box-sizing: content-box;
-  padding: var(--sp-2);
-  inline-size: 16px;
-  block-size: 16px;
-  border-radius: var(--r-full);
-  background: var(--c-accent-soft);
-  color: var(--c-accent);
-  transition: background-color var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .dropdownItem:hover {
   background: var(--glass-bg-strong);
-  border-color: var(--c-accent);
-}
-
-.dropdownItem:active {
-  transform: scale(0.97);
-}
-
-.dropdownItem:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
 }
 
 .dropdownItem.danger {
   color: var(--c-error);
 }
 
-.dropdownItem.danger svg {
-  background: var(--c-error-soft);
-  color: var(--c-error);
-}
-
 .dropdownItem.danger:hover {
   background: var(--c-error-soft);
-  border-color: var(--c-error);
 }
 
 /* Pagination */
@@ -290,8 +233,9 @@
   align-items: center;
   justify-content: center;
   padding: var(--sp-4);
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(2px);
+  /* No full-viewport backdrop blur — a darker tint achieves the same focus effect
+     without forcing a full-screen composite on every open. */
+  background: rgba(0, 0, 0, 0.62);
   z-index: 100;
   animation: fadeIn var(--dur-fast) var(--ease-out);
 }
@@ -446,7 +390,7 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--r-md);
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .select:hover {
@@ -588,13 +532,4 @@
 
 [dir="rtl"] .formGrid {
   direction: rtl;
-}
-
-[dir="rtl"] .dropdown {
-  right: auto;
-  left: 0;
-}
-
-[dir="rtl"] .dropdownItem svg {
-  margin-inline-start: auto;
 }

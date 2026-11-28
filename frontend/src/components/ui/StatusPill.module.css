@@ -1,3 +1,5 @@
+.sm { padding: 0.16rem 0.5rem; font-size: 0.75rem; }
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -27,13 +29,3 @@
 
 .inactive { color: var(--s-inactive); background: var(--s-inactive-bg); }
 .inactive .mark { inline-size: 0.55rem; block-size: 2px; border-radius: 1px; }  /* – dash */
-
-/* Compact size for dense rows. */
-.sm { gap: var(--sp-1); padding: 0.18rem 0.5rem 0.18rem 0.42rem; font-size: 0.6875rem; }
-.sm .mark { inline-size: 0.4rem; block-size: 0.4rem; }
-
-/* Neutral tints, applied on top of a status colour. */
-.accent { color: var(--c-accent); background: var(--c-accent-soft); }
-.glass { background: var(--glass-bg); color: var(--c-ink-2); }
-.solid { background: var(--c-surface); color: var(--c-ink-2); }
-.default { background: transparent; color: var(--c-ink-2); }

@@ -1,0 +1,487 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-8);
+}
+
+/* Search Section */
+.searchSection {
+  padding: var(--sp-5);
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--sp-4);
+  color: var(--c-ink-muted);
+  flex-shrink: 0;
+}
+
+[dir="rtl"] .searchIcon {
+  left: auto;
+  right: var(--sp-4);
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 28px);
+  font-size: var(--fs-lg);
+  font-family: inherit;
+  color: var(--c-ink);
+  background: var(--surface-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+[dir="rtl"] .searchInput {
+  padding-left: var(--sp-4);
+  padding-right: calc(var(--sp-4) + 28px);
+}
+
+.searchInput::placeholder {
+  color: var(--c-ink-muted);
+}
+
+.searchInput:hover {
+  border-color: var(--c-accent);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+.searchHint {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+  line-height: 1.5;
+}
+
+/* Filters Section */
+.filtersSection {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.filterToggle {
+  width: 100%;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.advancedFilters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--glass-border);
+  animation: slideDown var(--dur-normal) var(--ease-out);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filterRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.filterField {
+  width: 100%;
+}
+
+.equipmentFieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.equipmentLegend {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+  margin-bottom: var(--sp-3);
+}
+
+.equipmentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.equipmentChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  user-select: none;
+}
+
+.equipmentChip:hover {
+  border-color: var(--c-accent);
+  background: var(--glass-bg-strong);
+}
+
+.equipmentChip.selected {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.equipmentCheckbox {
+  display: none;
+}
+
+.clearBtn {
+  justify-self: start;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+/* Results Section */
+.resultsSection {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.resultsHeader {
+  margin-bottom: var(--sp-4);
+}
+
+.resultsCount {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-accent);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.queryBadge {
+  margin-inline-start: var(--sp-2);
+  font-weight: 500;
+  color: var(--c-accent);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-10) var(--sp-5);
+  text-align: center;
+  gap: var(--sp-3);
+}
+
+.emptyIcon {
+  color: var(--c-ink-muted);
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--c-ink-muted);
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.roomCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.roomCard:hover {
+  border-color: var(--c-accent);
+  box-shadow: var(--glass-shadow);
+}
+
+.roomHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.roomInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.roomName {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.roomMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+.roomDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.detailItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-ink);
+}
+
+.detailItem [data-lucide] {
+  color: var(--c-ink-muted);
+  flex-shrink: 0;
+}
+
+.equipmentList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.equipmentTag {
+  font-size: var(--fs-xs);
+  padding: var(--sp-1) var(--sp-2);
+  color: var(--c-ink);
+  background: var(--surface-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+}
+
+.equipmentMore {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.roomActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Recommendations Section */
+.recommendationsSection {
+  padding: var(--sp-5);
+}
+
+.recommendationsTitle {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.sparkle {
+  font-size: var(--fs-xl);
+  line-height: 1;
+}
+
+.recommendationsSubtitle {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-md);
+  color: var(--c-ink-muted);
+  line-height: 1.5;
+}
+
+.recommendationsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+.recommendationCard {
+  justify-content: flex-start;
+  text-align: start;
+  padding: var(--sp-4);
+  gap: var(--sp-4);
+}
+
+.recIcon {
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.recContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.recTitle {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.recDesc {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .filterRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filterRow:last-of-type {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .resultsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recommendationsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .resultsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .recommendationsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .roomActions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .searchInput {
+    font-size: var(--fs-md);
+    padding: var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 24px);
+  }
+
+  [dir="rtl"] .searchInput {
+    padding-left: var(--sp-4);
+    padding-right: calc(var(--sp-4) + 24px);
+  }
+
+  .roomHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .roomActions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .roomActions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .advancedFilters,
+  .searchInput,
+  .filterField,
+  .equipmentChip,
+  .roomCard,
+  .recommendationCard,
+  .spinner {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .roomMeta {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .detailItem {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .equipmentList {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .recContent {
+  text-align: right;
+}
+
+[dir="rtl"] .recommendationCard {
+  text-align: right;
+}

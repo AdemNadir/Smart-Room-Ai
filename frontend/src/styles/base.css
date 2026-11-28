@@ -18,7 +18,8 @@ body {
   background-color: var(--c-canvas);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  /* Only background-color is smoothed — colour snap on theme switch is imperceptible. */
+  transition: background-color var(--dur) var(--ease);
 }
 
 /* Soft colour behind the page, on its own fixed layer (iOS Safari ignores background-attachment: fixed). */
@@ -31,7 +32,7 @@ body::before {
   background-image:
     radial-gradient(60rem 40rem at 8% -10%, var(--canvas-tint-1), transparent 70%),
     radial-gradient(50rem 36rem at 100% 105%, var(--canvas-tint-2), transparent 70%);
-  transition: opacity var(--dur) var(--ease);
+  /* No transition — fixed decorative layer, no visual benefit animating it. */
 }
 
 h1, h2, h3, h4, p { margin: 0; }
@@ -75,12 +76,4 @@ img, svg { display: block; max-inline-size: 100%; }
 /* RTL adjustments */
 [dir="rtl"] {
   /* Ensure flex/grid layouts mirror correctly */
-}
-
-/* Smooth theme transitions */
-* {
-  transition: background-color var(--dur) var(--ease),
-              border-color var(--dur) var(--ease),
-              color var(--dur) var(--ease),
-              box-shadow var(--dur) var(--ease);
 }

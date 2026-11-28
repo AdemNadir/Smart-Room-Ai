@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "quiet" | "danger" | "ghost" | "outline
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
-  size?: "sm" | "md" | "lg" | "xs";
+  size?: "sm" | "md" | "lg";
   block?: boolean;
   /** Shows a spinner and blocks further clicks while an action is running. */
   loading?: boolean;
@@ -30,10 +30,9 @@ export function Button({
       type={type}
       className={cx(
         styles.button,
-        styles[variant],
+        styles[variant === "ghost" ? "quiet" : variant === "outline" ? "secondary" : variant],
         size === "lg" && styles.lg,
         size === "sm" && styles.sm,
-        size === "xs" && styles.xs,
         block && styles.block,
         className,
       )}

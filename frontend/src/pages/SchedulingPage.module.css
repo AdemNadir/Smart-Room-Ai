@@ -18,7 +18,7 @@
   font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--c-ink);
-  transition: all var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .viewToggle:hover {
@@ -28,56 +28,6 @@
 .viewToggle[aria-pressed="true"] {
   background: var(--c-accent);
   color: var(--c-accent-ink);
-}
-
-/* Promotion Selector */
-.promoSelector {
-  padding: var(--sp-3) var(--sp-4);
-}
-
-.promoSelectorContent {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
-}
-
-.promoLabel {
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--c-ink);
-  white-space: nowrap;
-}
-
-.promoSelect {
-  flex: 1;
-  min-width: 200px;
-  max-width: 400px;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  color: var(--c-ink);
-  font-size: var(--fs-sm);
-  font-family: inherit;
-  transition: all var(--dur-fast) var(--ease);
-}
-
-.promoSelect:focus {
-  outline: none;
-  border-color: var(--c-accent);
-  box-shadow: 0 0 0 3px var(--c-accent-soft);
-}
-
-.promoSelect:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.noPromoMessage {
-  margin-top: var(--sp-2);
-  font-size: var(--fs-sm);
-  color: var(--c-ink-muted);
 }
 
 /* Navigation Bar */
@@ -105,7 +55,7 @@
   color: var(--c-ink);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  transition: all var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
 .navBtn:hover {
@@ -143,27 +93,15 @@
   border-radius: var(--r-lg);
 }
 
-.dayTitleWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
 .dayTitle {
   font-size: var(--fs-xl);
   font-weight: 600;
   color: var(--c-ink);
 }
 
-.dayPromotion {
-  font-size: var(--fs-sm);
-  color: var(--c-ink-muted);
-}
-
-.scheduleGridWrapper {
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
+.dayActions {
+  display: flex;
+  gap: var(--sp-2);
 }
 
 .scheduleGrid {
@@ -176,64 +114,23 @@
   border: 1px solid var(--glass-border);
 }
 
-.timeColumnHeader {
-  background: var(--glass-bg-strong);
-  border-right: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
-  padding: var(--sp-3);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--c-ink-muted);
-  text-align: center;
-}
-
-.timeHeaderLabel {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--c-ink-muted);
-}
-
-.dayColumnHeader {
+.timeColumn {
   background: var(--glass-bg);
+  border-right: 1px solid var(--glass-border);
+}
+
+.timeHeader {
+  height: 56px;
+  background: var(--glass-bg-strong);
   border-bottom: 1px solid var(--glass-border);
-  padding: var(--sp-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-1);
-  position: relative;
 }
 
-.dayNameHeader {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--c-ink);
-}
-
-.dayNumberHeader {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--c-ink);
-}
-
-.todayBadge {
-  position: absolute;
-  bottom: var(--sp-2);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--c-accent);
-  background: var(--c-accent-soft);
-  padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-full);
-}
-
-.timeSlotCell {
+.timeSlot {
   height: 90px;
   display: flex;
   align-items: flex-start;
   padding: var(--sp-2) var(--sp-1);
   border-bottom: 1px solid var(--glass-border);
-  background: var(--glass-bg);
 }
 
 .timeLabel {
@@ -242,72 +139,73 @@
   color: var(--c-ink-muted);
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  white-space: nowrap;
 }
 
-.sessionCell {
-  min-height: 90px;
-  border-bottom: 1px solid var(--glass-border);
+.roomColumn {
   background: var(--glass-bg);
-  padding: var(--sp-1);
+  min-width: 200px;
 }
 
-.sessionCard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border-radius: var(--r-sm);
-  border-left: 3px solid var(--c-accent);
+.roomHeader {
+  height: 56px;
+  padding: var(--sp-2) var(--sp-3);
   background: var(--glass-bg-strong);
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
-}
-
-.sessionCard:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--glass-shadow);
-}
-
-.sessionCard.odd {
-  border-left-color: var(--c-warning);
-}
-
-.sessionCard.even {
-  border-left-color: var(--c-info);
-}
-
-.sessionModule {
+  border-bottom: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--sp-1);
-  padding-bottom: var(--sp-2);
-  border-bottom: 1px solid var(--glass-border);
 }
 
-.moduleCode {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.moduleName {
+.roomName {
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--c-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sessionMeta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  flex: 1;
-  padding-top: var(--sp-1);
+.roomMeta {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
 }
 
-.metaItem {
+.roomSlots {
+  display: flex;
+  flex-direction: column;
+}
+
+.slotCell {
+  height: 90px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.bookingCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-2);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.bookingCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow);
+}
+
+.bookingTitle {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookingTime {
   display: flex;
   align-items: center;
   gap: var(--sp-1);
@@ -315,28 +213,33 @@
   color: var(--c-ink-muted);
 }
 
-.weekPatternBadge {
+.bookingActions {
+  display: flex;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-1);
+}
+
+.actionBtn {
   display: inline-flex;
   align-items: center;
-  padding: var(--sp-1) var(--sp-2);
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: var(--r-sm);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--c-ink-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.weekPatternBadge.odd {
-  background: var(--c-warning-soft);
-  color: var(--c-warning);
+.actionBtn:hover {
+  background: var(--glass-bg-strong);
+  color: var(--c-ink);
 }
 
-.weekPatternBadge.even {
-  background: var(--c-info-soft);
-  color: var(--c-info);
-}
-
-.emptySlotIndicator {
+.emptySlot {
   width: 100%;
   height: 100%;
   display: flex;
@@ -345,25 +248,22 @@
   border: 2px dashed var(--glass-border);
   border-radius: var(--r-md);
   background: transparent;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
 
-.noSessions {
-  padding: var(--sp-8);
-  text-align: center;
+.emptySlot:hover {
+  border-color: var(--c-accent);
+  background: var(--c-accent-soft);
 }
 
-.noSessions p {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  color: var(--c-ink);
-  margin-bottom: var(--sp-2);
-}
-
-.officialOnlyNote {
-  font-size: var(--fs-sm);
+.plusIcon {
   color: var(--c-ink-muted);
-  max-width: 400px;
-  margin: 0 auto;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.emptySlot:hover .plusIcon {
+  color: var(--c-accent);
 }
 
 /* Week View */
@@ -383,72 +283,46 @@
   border-radius: var(--r-lg);
 }
 
-.weekTitleWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
 .weekTitle {
   font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--c-ink);
 }
 
-.weekPromotion {
-  font-size: var(--fs-sm);
-  color: var(--c-ink-muted);
-}
-
-.weekGridWrapper {
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
+.weekActions {
+  display: flex;
+  gap: var(--sp-2);
 }
 
 .weekGrid {
-  display: grid;
-  grid-template-columns: 100px repeat(5, 1fr);
-  gap: 1px;
-  background: var(--glass-border);
+  overflow-x: auto;
   border-radius: var(--r-lg);
-  overflow: hidden;
   border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+.weekHeaderRow {
+  display: grid;
+  grid-template-columns: 200px repeat(7, minmax(180px, 1fr));
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--glass-border);
 }
 
 .weekTimeHeader {
-  background: var(--glass-bg-strong);
-  border-right: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
   padding: var(--sp-3);
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--c-ink-muted);
-  text-align: center;
-}
-
-.weekTimeSlotHeader {
-  background: var(--glass-bg-strong);
   border-right: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
-  padding: var(--sp-2);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--c-ink-muted);
-  text-align: center;
-  min-height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .weekDayHeader {
-  background: var(--glass-bg);
-  border-bottom: 1px solid var(--glass-border);
-  padding: var(--sp-2);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: var(--sp-3) var(--sp-2);
+  border-right: 1px solid var(--glass-border);
   gap: var(--sp-1);
   position: relative;
 }
@@ -465,72 +339,200 @@
   color: var(--c-ink);
 }
 
-.weekDayCell {
-  min-height: 80px;
+.todayBadge {
+  position: absolute;
+  bottom: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-accent);
+  background: var(--c-accent-soft);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-full);
+}
+
+.weekRoomRow {
+  display: grid;
+  grid-template-columns: 200px repeat(7, minmax(180px, 1fr));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.weekRoomRow:last-child {
+  border-bottom: none;
+}
+
+.weekRoomInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-3);
   border-right: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  padding: var(--sp-1);
+  background: var(--glass-bg-strong);
+  min-height: 120px;
+}
+
+.weekRoomName {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weekRoomMeta {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-muted);
+  margin-top: var(--sp-1);
+}
+
+.weekDayCell {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: var(--sp-2);
+  min-height: 120px;
+  border-right: 1px solid var(--glass-border);
 }
 
 .weekDayCell:last-child {
   border-right: none;
 }
 
-.weekSessionCard {
+.weekBookingCard {
   padding: var(--sp-2);
+  margin-bottom: 2px;
   border-radius: var(--r-sm);
-  border-left: 3px solid var(--c-accent);
-  background: var(--glass-bg-strong);
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
 }
 
-.weekSessionCard:hover {
+.weekBookingCard:hover {
   transform: translateY(-1px);
   box-shadow: var(--glass-shadow);
 }
 
-.weekSessionCard.odd {
-  border-left-color: var(--c-warning);
-}
-
-.weekSessionCard.even {
-  border-left-color: var(--c-info);
-}
-
-.weekSessionModule {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  margin-bottom: var(--sp-1);
-}
-
-.weekSessionMeta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
+.weekBookingTime {
   font-size: var(--fs-xs);
+  font-weight: 500;
   color: var(--c-ink-muted);
 }
 
-/* Official Notice */
-.officialNotice {
-  padding: var(--sp-3) var(--sp-4);
+.weekBookingTitle {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: var(--sp-1);
 }
 
-.noticeContent {
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  color: var(--c-ink-muted);
-  font-size: var(--fs-sm);
+  justify-content: center;
+  padding: var(--sp-4);
+  z-index: 1000;
+  animation: fadeIn var(--dur-fast) var(--ease);
 }
 
-.noticeIcon {
-  flex-shrink: 0;
-  color: var(--c-accent);
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp var(--dur-normal) var(--ease);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.modalHeader h3 {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.modalClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  color: var(--c-ink-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.modalClose:hover {
+  background: var(--glass-bg-strong);
+  color: var(--c-ink);
+}
+
+.modalForm {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--glass-border);
+  margin-top: var(--sp-2);
+}
+
+/* Status colors */
+.confirmed {
+  --booking-bg: var(--c-success-soft);
+  --booking-border: var(--c-success);
+}
+
+.pending {
+  --booking-bg: var(--c-warning-soft);
+  --booking-border: var(--c-warning);
+}
+
+.cancelled {
+  --booking-bg: var(--c-error-soft);
+  --booking-border: var(--c-error);
 }
 
 /* Responsive */
@@ -539,8 +541,13 @@
     grid-template-columns: 80px repeat(7, minmax(150px, 1fr));
   }
 
-  .weekGrid {
-    grid-template-columns: 80px repeat(5, minmax(150px, 1fr));
+  .weekHeaderRow,
+  .weekRoomRow {
+    grid-template-columns: 160px repeat(7, minmax(150px, 1fr));
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -574,51 +581,36 @@
     align-items: stretch;
   }
 
+  .dayActions {
+    justify-content: center;
+  }
+
   .weekHeader {
     flex-direction: column;
     gap: var(--sp-3);
     align-items: stretch;
   }
 
-  .scheduleGridWrapper {
-    overflow-x: auto;
+  .weekActions {
+    justify-content: center;
   }
 
   .scheduleGrid {
-    min-width: 800px;
-  }
-
-  .timeColumnHeader {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-  }
-
-  .weekGridWrapper {
+    display: block;
     overflow-x: auto;
   }
 
-  .weekGrid {
-    min-width: 700px;
-  }
-
-  .weekTimeHeader,
-  .weekTimeSlotHeader {
+  .timeColumn {
     position: sticky;
     left: 0;
     z-index: 1;
   }
 
-  .promoSelectorContent {
-    flex-direction: column;
-    align-items: stretch;
+  .roomColumn {
+    min-width: 200px;
   }
 
-  .promoLabel {
-    text-align: center;
-  }
-
-  .promoSelect {
-    max-width: none;
+  .weekGrid {
+    overflow-x: auto;
   }
 }

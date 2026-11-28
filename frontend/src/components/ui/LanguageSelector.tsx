@@ -1,40 +1,28 @@
+import { useEffect, useRef, useState } from "react";
 import { Globe, ChevronDown, Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Surface } from "./Surface";
 import { cx } from "@/lib/cx";
-import { useState, useRef, useEffect } from "react";
 import styles from "./LanguageSelector.module.css";
 
 const LOCALES = [
-  { code: "en", label: "English", nativeLabel: "English" },
-  { code: "fr", label: "French", nativeLabel: "Français" },
-  { code: "ar", label: "Arabic", nativeLabel: "العربية" },
+  { code: "en", nativeLabel: "English" },
+  { code: "fr", nativeLabel: "Français" },
+  { code: "ar", nativeLabel: "العربية" },
 ] as const;
 
 export function LanguageSelector() {
   const { locale, setLocale, t, dir } = useI18n();
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const onDocPointerDown = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-    document.addEventListener("mousedown", onDocPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onDocPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen]);
-
-  const toggle = () => setIsOpen((v) => !v);
+    function onPointer(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointer);
+    return () => document.removeEventListener("mousedown", onPointer);
+  }, []);
 
   return (
     <div className={styles.wrapper} ref={rootRef}>
@@ -43,26 +31,18 @@ export function LanguageSelector() {
         tone="glass"
         padding="none"
         className={cx(styles.trigger, dir === "rtl" && styles.rtl)}
-        onClick={toggle}
+        onClick={() => setOpen((value) => !value)}
         aria-haspopup="listbox"
+        aria-expanded={open}
         aria-label={t.common.language}
-        aria-expanded={isOpen}
       >
         <Globe size={18} aria-hidden />
-        <span className={styles.current}>
-          {LOCALES.find((l) => l.code === locale)?.nativeLabel}
-        </span>
+        <span className={styles.current}>{LOCALES.find((item) => item.code === locale)?.nativeLabel}</span>
         <ChevronDown size={16} aria-hidden className={styles.chevron} />
       </Surface>
 
-      {isOpen && (
-        <Surface
-          tone="glass"
-          padding="none"
-          className={styles.dropdown}
-          role="listbox"
-          aria-label={t.common.language}
-        >
+      {open && (
+        <Surface tone="glass" padding="none" className={styles.dropdown} role="listbox" aria-label={t.common.language}>
           {LOCALES.map(({ code, nativeLabel }) => (
             <button
               key={code}
@@ -71,8 +51,8 @@ export function LanguageSelector() {
               aria-selected={locale === code}
               className={cx(styles.option, locale === code && styles.active)}
               onClick={() => {
-                setLocale(code as "en" | "fr" | "ar");
-                setIsOpen(false);
+                setLocale(code);
+                setOpen(false);
               }}
             >
               <span className={styles.label}>{nativeLabel}</span>
